@@ -1,15 +1,22 @@
 package io.github.MaxGarcia222;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ValidadorPedidoTest {
+    ValidadorPedido validador;
+
+    @BeforeEach
+    void setUp(){
+        validador = new ValidadorPedido();
+    }
 
     @Test
     void pedidoValidoNoLanzaExcepcion() {
-        // Arrange (preparar)
-        ValidadorPedido validador = new ValidadorPedido();
 
         // Assert (verificar)
         assertDoesNotThrow(() -> validador.validar(10, 20, "max@gmail.com"));
@@ -17,7 +24,6 @@ public class ValidadorPedidoTest {
 
     @Test
     void cantidadCeroLanzaExcepcion() {
-        ValidadorPedido validador = new ValidadorPedido();
 
         IllegalArgumentException error = assertThrows(
                 IllegalArgumentException.class,          // qué excepción espero
@@ -29,7 +35,6 @@ public class ValidadorPedidoTest {
 
     @Test
     void cantidadMayorAStockLanzaExcepcion() {
-        ValidadorPedido validador = new ValidadorPedido();
 
         IllegalStateException error = assertThrows(
                 IllegalStateException.class,          // qué excepción espero
@@ -39,27 +44,15 @@ public class ValidadorPedidoTest {
         assertEquals("Stock insuficiente", error.getMessage());
     }
 
-    @Test
-    void emailNullLanzaExcepcion() {
-        ValidadorPedido validador = new ValidadorPedido();
-
+    @ParameterizedTest
+    @ValueSource (strings = {"null", "kjadghkjdagmail.com", "   ", "1", "gmail.com", "ldangkdanl"})
+    void emailInvalidoLanzaExcepcion (String email){
         IllegalArgumentException error = assertThrows(
                 IllegalArgumentException.class,          // qué excepción espero
-                () -> validador.validar(2, 3, null)   // el código que debería lanzarla
+                () -> validador.validar(2, 3, email)   // el código que debería lanzarla
         );
 
         assertEquals("Email inválido", error.getMessage());
-    }
 
-    @Test
-    void emailSinArrobaLanzaExcepcion() {
-        ValidadorPedido validador = new ValidadorPedido();
-
-        IllegalArgumentException error = assertThrows(
-                IllegalArgumentException.class,          // qué excepción espero
-                () -> validador.validar(2, 5, "kldangkdgmail.com")   // el código que debería lanzarla
-        );
-
-        assertEquals("Email inválido", error.getMessage());
     }
 }
