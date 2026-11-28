@@ -20,7 +20,7 @@ class CalculadoraDescuentoTest {
 
     @ParameterizedTest
     @CsvSource ({"1000, 15, 850", "1500, 0, 1500", "1000, 100, 0"})
-    void aplicarDescuentoLanzaExcepcion (int precio, int porcentaje, int esperado){
+    void aplicarDescuentoCorrectamente (int precio, int porcentaje, int esperado){
         // Act (ejecutar)
         int resultado = calculadora.aplicar(precio, porcentaje);
 
@@ -30,7 +30,7 @@ class CalculadoraDescuentoTest {
 
     @ParameterizedTest
     @ValueSource (ints = {-5, 150, 250, 1000, -1000})
-    void pocentajeInvalidoLanzaExcepcion (int porcentaje){
+    void porcentajeInvalidoLanzaExcepcion (int porcentaje){
         IllegalArgumentException error = assertThrows(
                 IllegalArgumentException.class,          // qué excepción espero
                 () -> calculadora.aplicar(100, porcentaje)      // el código que debería lanzarla

@@ -3,6 +3,7 @@ package io.github.MaxGarcia222;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -45,6 +46,7 @@ public class ValidadorPedidoTest {
     }
 
     @ParameterizedTest
+    @NullAndEmptySource
     @ValueSource (strings = {"null", "kjadghkjdagmail.com", "   ", "1", "gmail.com", "ldangkdanl"})
     void emailInvalidoLanzaExcepcion (String email){
         IllegalArgumentException error = assertThrows(
