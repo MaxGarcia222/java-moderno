@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class CalculadoraDescuentoTest {
-    CalculadoraDescuento calculadora;
+    private CalculadoraDescuento calculadora;
 
 
     @BeforeEach
@@ -19,7 +19,7 @@ class CalculadoraDescuentoTest {
     }
 
     @ParameterizedTest
-    @CsvSource ({"1000, 15, 850", "1500, 0, 1500", "1000, 100, 0"})
+    @CsvSource ({"1000, 15, 850", "1500, 0, 1500", "1000, 100, 0", "999, 10, 900", "0, 0, 0"})
     void aplicarDescuentoCorrectamente (int precio, int porcentaje, int esperado){
         // Act (ejecutar)
         int resultado = calculadora.aplicar(precio, porcentaje);
@@ -29,7 +29,7 @@ class CalculadoraDescuentoTest {
     }
 
     @ParameterizedTest
-    @ValueSource (ints = {-5, 150, 250, 1000, -1000})
+    @ValueSource (ints = {-5, 150, 250, 1000, -1000, -1, 101})
     void porcentajeInvalidoLanzaExcepcion (int porcentaje){
         IllegalArgumentException error = assertThrows(
                 IllegalArgumentException.class,          // qué excepción espero

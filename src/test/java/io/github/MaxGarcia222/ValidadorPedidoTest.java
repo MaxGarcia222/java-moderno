@@ -9,7 +9,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ValidadorPedidoTest {
-    ValidadorPedido validador;
+    private ValidadorPedido validador;
 
     @BeforeEach
     void setUp(){
@@ -47,7 +47,7 @@ public class ValidadorPedidoTest {
 
     @ParameterizedTest
     @NullAndEmptySource
-    @ValueSource (strings = {"null", "kjadghkjdagmail.com", "   ", "1", "gmail.com", "ldangkdanl"})
+    @ValueSource (strings = {"kjadghkjdagmail.com", "   ", "1", "gmail.com", "ldangkdanl"})
     void emailInvalidoLanzaExcepcion (String email){
         IllegalArgumentException error = assertThrows(
                 IllegalArgumentException.class,          // qué excepción espero
