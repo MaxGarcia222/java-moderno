@@ -21,6 +21,7 @@ public class ProductoTest {
         Producto p3 = new Producto("Vinagre", 1500, 4);
         Producto p4 = new Producto("Fideo", 2400, 2);
         Producto p5 = new Producto("Polenta", 1000, 5);
+        Producto p6 = new Producto("ProductoPrueba", 100000, 0);
 
         lista = new ArrayList<>(List.of(p1, p2, p3, p4, p5));
     }
@@ -59,5 +60,7 @@ public class ProductoTest {
 
         assertTrue(disponibleYBarato.test(lista.get(2)));
         assertFalse(disponibleYBarato.test(lista.get(1)));
+        assertFalse(disponibleYBarato.test(lista.get(0)));
+        assertFalse(disponibleYBarato.test(lista.get(5)));
     }
 }
