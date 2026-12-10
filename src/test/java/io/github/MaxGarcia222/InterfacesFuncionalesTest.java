@@ -30,14 +30,14 @@ public class InterfacesFuncionalesTest {
 
     @Test
     void devolverDiaActual (){
-        Supplier<LocalDate> hoy = () -> LocalDate.now();
+        Supplier<LocalDate> hoy = LocalDate::now;
         assertEquals(LocalDate.now(), hoy.get());
     }
 
     @Test
     void mostrarMensajes(){
         List<String> mensajes = new ArrayList<>();
-        Consumer<String> agregar = texto -> mensajes.add(texto);
+        Consumer<String> agregar = mensajes::add;
         agregar.accept("hola");
         assertEquals(List.of("hola"), mensajes);
     }

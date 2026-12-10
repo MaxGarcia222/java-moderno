@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -23,20 +24,40 @@ public class ProductoTest {
         Producto p5 = new Producto("Polenta", 1000, 5);
         Producto p6 = new Producto("ProductoPrueba", 100000, 0);
 
-        lista = new ArrayList<>(List.of(p1, p2, p3, p4, p5));
+        lista = new ArrayList<>(List.of(p1, p2, p3, p4, p5, p6));
     }
 
     @Test
     void ordenarPorPrecio (){
-        lista.sort((a, b) -> Integer.compare(a.getPrecio(), b.getPrecio()));
+        lista.sort(Comparator.comparing(Producto::getPrecio));
         assertEquals(1000, lista.get(0).getPrecio());
     }
 
     @Test
+    void ordenarPorPrecioDeMayorAMenor(){
+        lista.sort(Comparator.comparing(Producto::getPrecio).reversed());
+        assertEquals(100000, lista.get(0).getPrecio());
+    }
+
+    @Test
     void ordenarPorNombre (){
-        lista.sort((a,b) -> a.getNombre().compareTo(b.getNombre()));
+        lista.sort(Comparator.comparing(Producto::getNombre));
         assertEquals("Aceite", lista.get(0).getNombre());
     }
+
+    @Test
+    void ordenarPorPrecioYDespuesPorNombre (){
+        lista.add(0, new Producto("Sal", 1000, 3));
+        lista.sort(Comparator.comparing(Producto::getPrecio).thenComparing(Producto::getNombre));
+        assertEquals(1000, lista.get(0).getPrecio());
+        assertEquals("Polenta", lista.get(0).getNombre());
+        assertEquals(1000, lista.get(1).getPrecio());
+        assertEquals("Sal", lista.get(1).getNombre());
+
+
+    }
+
+
 
     @Test
     void sinStock (){
